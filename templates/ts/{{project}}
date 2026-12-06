@@ -1,0 +1,5 @@
+#!/bin/sh
+# 仓内开发入口：./{{project}} doctor —— 免 pnpm 前缀，直跑 src（对标兄弟仓的 ./mdm）
+# 与 `pnpm {{project}} ...` 等价（同一个 src/cli/index.ts）。发布 / 全局安装走 package.json 的 bin（dist 构建产物）。
+here=$(cd "$(dirname "$0")" && pwd)
+exec pnpm --dir "$here" {{project}} "$@"

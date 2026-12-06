@@ -1,0 +1,10 @@
+# 根包 = CLI；有前端时加 apps/web（每个子包一个目录，不用通配）
+packages:
+  - "."
+
+# pnpm 10 批准 esbuild 安装后编译（tsx / vitest 需要）
+allowBuilds:
+  esbuild: true
+
+onlyBuiltDependencies:
+  - esbuild

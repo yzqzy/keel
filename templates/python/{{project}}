@@ -1,0 +1,5 @@
+#!/bin/sh
+# 仓内开发入口：./{{project}} doctor —— 免激活、免安装，uv 直接跑 src
+# 与 `uv run {{project}} ...` 等价（同一个 src/{{package}}/cli.py）。发布 / 全局安装走 pyproject 的 [project.scripts]。
+here=$(cd "$(dirname "$0")" && pwd)
+exec uv run --project "$here" {{project}} "$@"

@@ -1,0 +1,4 @@
+#!/bin/sh
+# 提交信息校验（规则：src/git/commit-message.ts；说明：.agents/skills/{{project}}-commit）
+# 挂载：pnpm install 时 scripts/setup-hooks.mjs 把 core.hooksPath 指到本目录
+exec ./node_modules/.bin/tsx scripts/commit-msg-hook.ts "$1"

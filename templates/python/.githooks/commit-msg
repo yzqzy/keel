@@ -1,0 +1,4 @@
+#!/bin/sh
+# 提交信息校验（规则：src/{{package}}/git/commit_message.py；说明：.agents/skills/{{project}}-commit）
+# 挂载：python3 scripts/setup_hooks.py 把 core.hooksPath 指到本目录
+exec python3 "$(git rev-parse --show-toplevel)/scripts/commit_msg_hook.py" "$1"
