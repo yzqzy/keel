@@ -1,0 +1,51 @@
+---
+description: 新项目脚手架的通用层规则：每个新仓必带件、commit 默认、多 agent 三层、命名、文档分类、审计；项目层只填自己的边界
+globs: templates/**,.agents/skills/keel/**
+alwaysApply: false
+---
+
+# 脚手架契约
+
+入口见 [`keel`](../skills/keel/SKILL.md)。本契约是**通用层**：所有仓一致、不复制到各仓；各仓自己的边界写在它们各自的契约里。
+
+## 通用层 vs 项目层
+
+| 层 | 放哪 | 内容 |
+|---|---|---|
+| 工具用法 | 全局 `herd` / `herdr` skill | 派活、验收、收 pane 的命令 |
+| 通用规则 | 本契约 + keel 的 `templates/` | 必带件、commit 默认、多 agent 默认行为、命名、文档分类 |
+| 项目边界 | 各仓 `AGENTS.md` / `contracts/` / `docs/soft-rules.md` | 事实源、授权闸门、写边界、敏感信息 |
+
+## 每个新仓必带件
+
+以 [checklist](../skills/keel/references/checklist.md) 为准，`keel check` 逐项审。缺 commit skill / multi-agent skill / 两条审计测试中的任何一个，不算完成。
+
+## commit 默认（各仓一致，改要用户点名）
+
+- 分支 `main`；中文 Conventional Commits `type(scope): 中文摘要`，首行显示宽度 ≤ 72（中文算 2 列），正文每行 ≤ 120。
+- 尾注 `Co-Authored-By: pi <email>`（`git config user.email` 取得到才加）。
+- 分笔：一笔 = 能独立理解 / 回滚的意图；实现 + 测试 + 说明文档同一笔；首提分 `chore` 初始化 / `feat` 最小实现 / `docs` 规则。
+- 不 `--no-verify`、不 `git add -A` / `commit -a`、不 `--force`；**push 须用户点名**（hp 式「提交即推」要用户明确要求才改）；不打 tag / 不发版，除非项目规则要求。
+
+## 多 agent 三层
+
+1. **工具用法**：全局 skill，不进项目。
+2. **默认行为**：`AGENTS.md` 固定一段——何时拆（≥2 条互不阻塞子线 / 需第二意见 / 有写边界）、计划表（线 / 执行者 / 产物 / 改变 main 哪个决定）、`herd spawn` 必带 `owns=` `output=`、main 只留拆题 / 闸门 / 验收 / 汇总、不问要不要多 agents、小事 main 直做。
+3. **项目边界**：`<名>-multi-agent` skill（写边界表）+ `<名>-multi-agent.mdc`（授权闸门只在 main、目录边界、敏感信息、版本与提交、验收收尾顺序、能力不设限）。两处同步改。
+
+## 命名与分类
+
+- skill 目录 `<名>-<域>`；契约 `<名>-<域>-contract.mdc`；横切 skill 也带前缀（`-commit`、`-multi-agent`）。
+- `docs/` 只分四类：`adr/`（本仓决策）/ `ops/`（本仓操作）/ `reference/`（外部参考）/ `soft-rules.md`（本仓规则）。学习材料、分析产出不混进来；要放另起目录并在 `docs/README.md` 说明。
+- frontmatter：`name` = 目录名；`description` = 触发词 + 一句话 + **不用于**。
+
+## 审计
+
+- `keel check <仓>` 全绿；`--tests` 连项目自己的两条审计测试一起跑。
+- 两条审计测试必须在：skill 资产（索引 / 链接 / frontmatter / 孤儿）、文档命令与参数真实存在。
+
+## 红线
+
+- `keel new` 不覆盖已存在文件；不在已有仓里套（补件手写）。
+- 不替用户定事实源与红线；不确定的留明确 TODO 并在收口报告里列出。
+- 推送须点名；改 `AGENTS.md` / 契约 / 本契约的 commit 默认须用户显式指令。

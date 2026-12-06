@@ -1,0 +1,37 @@
+---
+description: 派活给 agent（worker / pane）时的本仓红线：授权闸门只由 main 执行、写边界、敏感信息、验收与收尾顺序
+alwaysApply: false
+---
+
+# 多 agent 委派红线
+
+只管「派活出去之后不许干什么」；工具用法见全局 `herd` / `herdr` 技能，流程见 [`keel-multi-agent`](../skills/keel-multi-agent/SKILL.md)。
+
+## 授权闸门只在 main
+
+- `keel install`（改用户级软链）、改 `AGENTS.md` / 契约 / commit 默认、`~/workspace/README.md` 登记、git commit / push **只能 main 执行**；worker / pane 不许代劳，也不许「顺手做了」。
+- worker 要这类改动时：只出报告或 patch 建议，由 main 走对应 skill 执行。
+
+## 目录边界
+
+- `templates/` 与 `src/keel/` 只由带 `owns=` 的 coder 写；`check.py` 与 `new.py` 不派给同一个并行的两条线。
+- `.agents/`、`docs/` 默认 main 改；派给 worker 必须给 `owns=` 且改完跑 `./keel check .`。
+- worker 写任务必须带 `owns=`；不给 `owns=` 就是报告-only，别默认它会改文件。
+
+## 敏感信息
+
+- `private.enabled=false` 时：不把客户信息 / PII / 凭据派给云 worker，也不在任务文本里带这些值；停下问用户。
+
+## 版本与提交
+
+- 未经用户明确要求，不 `git commit` / 不 `git push`（任何 agent 都不许）。
+- 改 `AGENTS.md` / `herd.json` / 本契约文件，必须有用户显式指令。
+
+## 验收与收尾（顺序不能反）
+
+1. `herd collect jobId=…` 读产物 → 对照 `owns=` 核对实际改动 → `herd accept jobId=…`（`completed` 不等于验收）。
+2. **先 `herd close jobId=…` 释放 worker 容量 → 再 `herdr stop` / `herdr tab_close` 收 pane**；反了会因 pane 已关而漏掉容量释放。
+
+## 能力不设限
+
+- 不限制 pane 数量、不限制 worker 承担读写类型、不设「只能演示」之类的模式锁；只受本机实际容量与用户指令约束。
