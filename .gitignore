@@ -1,0 +1,22 @@
+# 依赖 / 构建
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# 凭证与本机
+.env
+*.log
+.DS_Store
+
+# 数据与产物（按项目改）
+data/
+cleaned/
+out/
+
+# 用 pnpm 就不留 npm 的锁
+package-lock.json

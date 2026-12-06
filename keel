@@ -1,0 +1,4 @@
+#!/bin/sh
+# 仓内入口：./keel new <名> --stack python · ./keel check <仓> · ./keel install —— 等价 uv run keel
+here=$(cd "$(dirname "$0")" && pwd)
+exec uv run --project "$here" keel "$@"
